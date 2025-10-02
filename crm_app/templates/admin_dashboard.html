@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div style="display:flex; gap:2rem;">
+  <nav style="width:200px;">
+    <ul>
+      <li><a href="{% url 'admin_dashboard' %}">Overview</a></li>
+      <li><a href="{% url 'admin_users' %}">Users</a></li>
+      <li><a href="{% url 'admin_upload' %}">Upload CSV</a></li>
+    </ul>
+  </nav>
+  <section>
+    <p>Total users: {{ total_users }}</p>
+    <p>Total records: {{ total_records }}</p>
+    <h3>Top verifiers (by sold sum)</h3>
+    <ul>
+      {% for v in top_verifier %}
+        <li>{{ v.verifier }} — {{ v.total }}</li>
+      {% empty %}
+        <li>No data yet</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

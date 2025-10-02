@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Your dashboard</h1>
+<p>Total sold: {{ total_sold }}</p>
+<table>
+  <thead><tr><th>Verifier</th><th>BPO</th><th>Sold</th><th>Uploaded</th></tr></thead>
+  <tbody>
+    {% for r in records %}
+      <tr>
+        <td>{{ r.verifier }}</td><td>{{ r.bpo }}</td><td>{{ r.sold_number }}</td><td>{{ r.created_at }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">No records yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
